@@ -1,0 +1,11 @@
+{
+  "name": "lutoluto-root",
+  "private": true,
+  "description": "Runs the app in ./lutoluto from the repository root.",
+  "scripts": {
+    "postinstall": "npm --prefix lutoluto install",
+    "dev": "npm --prefix lutoluto run dev",
+    "build": "npm --prefix lutoluto run build",
+    "preview": "npm --prefix lutoluto run preview"
+  }
+}

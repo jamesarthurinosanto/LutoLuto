@@ -1,9 +1,14 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import FormField from "../components/FormField";
+import AuthLayout from "../components/AuthLayout";
+import { Alert, Button, Notice } from "../components/ui";
+import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
 
@@ -15,22 +20,26 @@ export default function Login() {
     e.preventDefault();
     setError("");
 
-    // TODO: Replace with a real request to the backend (VITE_API_URL) once it exists.
     if (!form.email || !form.password) {
       setError("Enter your email and password.");
       return;
     }
 
-    navigate("/");
+    try {
+      login(form);
+      navigate(location.state?.from || "/", { replace: true });
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
-    <main className="p-6 max-w-sm">
-      <h1 className="text-2xl font-bold mb-4">Log in</h1>
+    <AuthLayout title="Log In">
+      <Notice>{location.state?.signedUp && "Account created. You can log in now."}</Notice>
 
       <form onSubmit={handleSubmit}>
         <FormField
-          label="Email"
+          label="Email:"
           id="email"
           type="email"
           value={form.email}
@@ -38,7 +47,7 @@ export default function Login() {
           autoComplete="email"
         />
         <FormField
-          label="Password"
+          label="Password:"
           id="password"
           type="password"
           value={form.password}
@@ -46,16 +55,23 @@ export default function Login() {
           autoComplete="current-password"
         />
 
-        {error && <p role="alert" className="mb-4">{error}</p>}
+        <Alert>{error}</Alert>
 
-        <button type="submit" className="border px-3 py-1">
-          Log in
-        </button>
+        <div className="mt-6 text-center">
+          <Button type="submit" className="px-8">
+            Log In
+          </Button>
+        </div>
       </form>
 
-      <p className="mt-4">
-        Don’t have an account? <Link to="/signup" className="underline">Sign up</Link>
+      <p className="mt-6 text-center text-xs text-neutral-500">
+        No account?{" "}
+        <Link to="/signup" className="font-medium text-neutral-800 underline">
+          Sign Up
+        </Link>
+        <br />
+        Demo: demo@lutoluto.com (any password)
       </p>
-    </main>
+    </AuthLayout>
   );
 }

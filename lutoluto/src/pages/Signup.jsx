@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import FormField from "../components/FormField";
+import AuthLayout from "../components/AuthLayout";
+import { Alert, Button } from "../components/ui";
+import { useAuth } from "../context/AuthContext";
 
 export default function Signup() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-  });
+  const { signup } = useAuth();
+  const [form, setForm] = useState({ email: "", username: "", password: "" });
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
@@ -24,29 +23,20 @@ export default function Signup() {
       setError("Password must be at least 8 characters.");
       return;
     }
-    if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match.");
-      return;
-    }
 
-    // TODO: Replace with a real request to the backend (VITE_API_URL) once it exists.
-    navigate("/login");
+    try {
+      signup(form);
+      navigate("/login", { state: { signedUp: true } });
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
-    <main className="p-6 max-w-sm">
-      <h1 className="text-2xl font-bold mb-4">Sign up</h1>
-
+    <AuthLayout title="Sign Up">
       <form onSubmit={handleSubmit}>
         <FormField
-          label="Full name"
-          id="name"
-          value={form.name}
-          onChange={handleChange}
-          autoComplete="name"
-        />
-        <FormField
-          label="Email"
+          label="Email:"
           id="email"
           type="email"
           value={form.email}
@@ -54,32 +44,36 @@ export default function Signup() {
           autoComplete="email"
         />
         <FormField
-          label="Password"
+          label="Username:"
+          id="username"
+          value={form.username}
+          onChange={handleChange}
+          autoComplete="username"
+        />
+        <FormField
+          label="Password:"
           id="password"
           type="password"
           value={form.password}
           onChange={handleChange}
           autoComplete="new-password"
         />
-        <FormField
-          label="Confirm password"
-          id="confirmPassword"
-          type="password"
-          value={form.confirmPassword}
-          onChange={handleChange}
-          autoComplete="new-password"
-        />
 
-        {error && <p role="alert" className="mb-4">{error}</p>}
+        <Alert>{error}</Alert>
 
-        <button type="submit" className="border px-3 py-1">
-          Create account
-        </button>
+        <div className="mt-6 text-center">
+          <Button type="submit" className="px-8">
+            Sign Up
+          </Button>
+        </div>
       </form>
 
-      <p className="mt-4">
-        Already have an account? <Link to="/login" className="underline">Log in</Link>
+      <p className="mt-6 text-center text-xs text-neutral-500">
+        Have an account?{" "}
+        <Link to="/login" className="font-medium text-neutral-800 underline">
+          Log In
+        </Link>
       </p>
-    </main>
+    </AuthLayout>
   );
 }

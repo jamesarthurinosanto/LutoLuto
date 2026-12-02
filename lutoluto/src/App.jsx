@@ -1,14 +1,29 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import AppLayout from "./components/AppLayout";
+import RequireAuth from "./components/RequireAuth";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import CategoryList from "./pages/CategoryList";
+import CategoryView from "./pages/CategoryView";
+import AddCategory from "./pages/AddCategory";
+import CategoryManagement from "./pages/CategoryManagement";
 
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+
+      <Route element={<RequireAuth />}>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/categories" element={<CategoryList />} />
+          <Route path="/categories/new" element={<AddCategory />} />
+          <Route path="/categories/manage" element={<CategoryManagement />} />
+          <Route path="/categories/:id" element={<CategoryView />} />        </Route>
+      </Route>
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
