@@ -19,10 +19,11 @@ export default function RecipeView() {
   }
 
   const category = getCategory(recipe.categoryId);
+  const steps = recipe.steps?.length ? recipe.steps : details?.steps ?? [];
 
   return (
     <>
-      <BackButton />
+      <BackButton to={recipe.isUserCreated ? "/my-recipes" : category ? `/categories/${category.id}` : "/"} />
       <article className="mx-auto max-w-2xl">
         <div
           className="flex aspect-video items-center justify-center bg-neutral-100 text-8xl"
@@ -36,11 +37,21 @@ export default function RecipeView() {
           <p className="mt-2 text-sm uppercase tracking-wide text-neutral-500">{category.name}</p>
         )}
         <p className="mt-4 text-neutral-700">{recipe.description}</p>
+        {recipe.ingredients?.length > 0 && (
+          <section className="mt-8">
+            <h2 className="text-xl font-semibold text-neutral-900">Ingredients</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-6 text-neutral-700">
+              {recipe.ingredients.map((ingredient, index) => (
+                <li key={`${id}-ingredient-${index}`}>{ingredient}</li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section className="mt-8">
           <h2 className="text-xl font-semibold text-neutral-900">Directions</h2>
-          {details?.steps?.length ? (
+          {steps.length > 0 ? (
             <ol className="mt-3 list-decimal space-y-2 pl-6 text-neutral-700">
-              {details.steps.map((step, index) => (
+              {steps.map((step, index) => (
                 <li key={`${id}-step-${index}`}>{step}</li>
               ))}
             </ol>

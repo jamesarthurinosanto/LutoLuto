@@ -11,9 +11,10 @@ Routes:
 - `/login`, `/signup`
 - `/` (home: recipe list, requires login)
 - `/recipes/:id` (recipe details)
+- `/recipes/new` (add a recipe), `/recipes/:id/edit` (edit a recipe), `/my-recipes` (manage your added recipes)
 - `/categories` (list), `/categories/:id` (view), `/categories/new` (add), `/categories/manage` (management)
 
-There is no backend yet: accounts and categories are stored in the browser's localStorage
+There is no backend yet: accounts, categories, and user-added recipes are stored in the browser's localStorage
 (see `src/context/`), and sample users, categories and recipes live in `src/data/sample.js`.
 Passwords are not stored or checked. Demo login: `demo@lutoluto.com` with any password.
 

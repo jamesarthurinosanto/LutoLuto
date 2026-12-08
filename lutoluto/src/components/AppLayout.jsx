@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 
 const tabs = [
   { to: "/", label: "Home", match: (p) => p === "/" },
+  { to: "/my-recipes", label: "My Recipes", match: (p) => p === "/my-recipes" },
   {
     to: "/categories",
     label: "Categories",
@@ -10,7 +11,6 @@ const tabs = [
   },
   { to: "/categories/new", label: "Add Category", match: (p) => p === "/categories/new" },
   { to: "/categories/manage", label: "Manage Categories", match: (p) => p === "/categories/manage" },
-  { to: "/my-recipes", label: "My Recipes", match: (p) => p === "/my-recipes" }
 ];
 
 export default function AppLayout() {
@@ -46,7 +46,7 @@ export default function AppLayout() {
       </header>
 
       {/* Tab row */}
-      <nav className="mx-auto grid max-w-5xl grid-cols-2 gap-3 px-6 pt-4 sm:grid-cols-4" aria-label="Main">
+      <nav className="mx-auto grid max-w-5xl grid-cols-2 gap-3 px-6 pt-4 sm:grid-cols-5" aria-label="Main">
         {tabs.map((tab) => {
           const active = tab.match(pathname);
           return (
