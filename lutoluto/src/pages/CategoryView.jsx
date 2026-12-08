@@ -23,13 +23,13 @@ export default function CategoryView() {
     <>
       <div className="flex items-baseline gap-6">
         <BackButton to="/categories" />
-        <p className="text-sm text-neutral-700">
-          Category: <span className="font-semibold uppercase">{category.name}</span>
+        <p className="text-sm text-ink">
+          Category: <span className="font-semibold">{category.name}</span>
         </p>
       </div>
 
-      <h1 className="text-2xl font-bold text-neutral-900">{category.name}</h1>
-      <p className="mb-6 text-neutral-600">
+      <h1 className="text-3xl font-semibold text-ink">{category.name}</h1>
+      <p className="mb-6 text-ink-soft">
         {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"} in this category
       </p>
 

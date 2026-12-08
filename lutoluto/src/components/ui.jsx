@@ -1,14 +1,14 @@
 import { Link, useNavigate } from "react-router-dom";
 
 const variants = {
-  primary: "bg-neutral-300 text-neutral-900 hover:bg-neutral-400",
-  danger: "bg-neutral-300 text-red-700 hover:bg-red-100",
+  primary: "bg-tomato text-white shadow-sm hover:bg-tomato-deep",
+  danger: "border border-tomato/40 bg-white text-tomato-deep hover:bg-tomato-tint",
 };
 
 function buttonClass(variant = "primary", className = "") {
   return (
-    "inline-flex items-center justify-center rounded-sm px-4 py-1.5 text-sm font-medium transition " +
-    "focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 disabled:opacity-50 " +
+    "inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-semibold transition " +
+    "focus:outline-none focus-visible:ring-2 focus-visible:ring-tomato focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:cursor-not-allowed disabled:opacity-50 " +
     `${variants[variant]} ${className}`
   );
 }
@@ -24,7 +24,10 @@ export function ButtonLink({ variant, className, ...props }) {
 export function BackButton({ to }) {
   const navigate = useNavigate();
   return (
-    <Button onClick={() => (to ? navigate(to) : navigate(-1))} className="mb-6">
+    <Button
+      onClick={() => (to ? navigate(to) : navigate(-1))}
+      className="mb-6 !border !border-line !bg-white !text-ink hover:!bg-sand"
+    >
       Back
     </Button>
   );
@@ -33,7 +36,7 @@ export function BackButton({ to }) {
 export function Alert({ children }) {
   if (!children) return null;
   return (
-    <p role="alert" className="mb-4 rounded-sm border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+    <p role="alert" className="mb-4 rounded-lg border border-tomato/30 bg-tomato-tint px-3 py-2 text-sm text-tomato-deep">
       {children}
     </p>
   );
@@ -42,7 +45,7 @@ export function Alert({ children }) {
 export function Notice({ children }) {
   if (!children) return null;
   return (
-    <p className="mb-4 rounded-sm border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-700">
+    <p className="mb-4 rounded-lg border border-leaf/30 bg-leaf-tint px-3 py-2 text-sm text-leaf-deep">
       {children}
     </p>
   );
@@ -50,9 +53,9 @@ export function Notice({ children }) {
 
 export function EmptyState({ title, children }) {
   return (
-    <div className="border border-dashed border-neutral-300 p-10 text-center">
-      <p className="font-semibold text-neutral-800">{title}</p>
-      {children && <div className="mt-2 text-sm text-neutral-600">{children}</div>}
+    <div className="rounded-2xl border-2 border-dashed border-line bg-white/60 p-10 text-center">
+      <p className="font-display text-lg font-semibold text-ink">{title}</p>
+      {children && <div className="mt-2 text-sm text-ink-soft [&_a]:font-semibold [&_a]:text-tomato [&_a]:underline">{children}</div>}
     </div>
   );
 }

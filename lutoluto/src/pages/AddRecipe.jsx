@@ -89,33 +89,33 @@ export default function AddRecipe() {
   return (
     <>
       <BackButton to="/my-recipes" />
-      <h1 className="mb-6 text-2xl font-bold text-neutral-900">
+      <h1 className="mb-6 text-3xl font-semibold text-ink">
         {isEditing ? "Edit Recipe" : "Add a Recipe"}
       </h1>
 
       <form onSubmit={handleSubmit} className="mx-auto max-w-xl space-y-5">
         <div>
-          <label htmlFor="title" className="mb-1 block text-sm text-neutral-700">Recipe name:</label>
+          <label htmlFor="title" className="mb-1 block text-sm text-ink">Recipe name:</label>
           <input
             id="title"
             name="title"
             value={form.title}
             onChange={handleChange}
             required
-            className="w-full rounded-sm border border-transparent bg-neutral-200 px-3 py-2 text-neutral-900 focus:border-neutral-400 focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-line bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60 focus:border-tomato focus:ring-2 focus:ring-tomato/25 focus:outline-none"
           />
         </div>
 
         <div className="grid gap-5 sm:grid-cols-[1fr_auto]">
           <div>
-            <label htmlFor="categoryId" className="mb-1 block text-sm text-neutral-700">Category:</label>
+            <label htmlFor="categoryId" className="mb-1 block text-sm text-ink">Category:</label>
             <select
               id="categoryId"
               name="categoryId"
               value={form.categoryId}
               onChange={handleChange}
               required
-              className="w-full rounded-sm border border-transparent bg-neutral-200 px-3 py-2 text-neutral-900 focus:border-neutral-400 focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-line bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60 focus:border-tomato focus:ring-2 focus:ring-tomato/25 focus:outline-none"
             >
               <option value="" disabled>Select a category</option>
               {categories.map((category) => (
@@ -125,20 +125,20 @@ export default function AddRecipe() {
           </div>
 
           <div>
-            <label htmlFor="emoji" className="mb-1 block text-sm text-neutral-700">Card emoji:</label>
+            <label htmlFor="emoji" className="mb-1 block text-sm text-ink">Card emoji:</label>
             <input
               id="emoji"
               name="emoji"
               value={form.emoji}
               onChange={handleChange}
               maxLength={8}
-              className="w-24 rounded-sm border border-transparent bg-neutral-200 px-3 py-2 text-neutral-900 focus:border-neutral-400 focus:bg-white focus:outline-none"
+              className="w-24 rounded-lg border border-line bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60 focus:border-tomato focus:ring-2 focus:ring-tomato/25 focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="description" className="mb-1 block text-sm text-neutral-700">Description:</label>
+          <label htmlFor="description" className="mb-1 block text-sm text-ink">Description:</label>
           <textarea
             id="description"
             name="description"
@@ -146,12 +146,12 @@ export default function AddRecipe() {
             onChange={handleChange}
             required
             rows={3}
-            className="w-full rounded-sm border border-transparent bg-neutral-200 px-3 py-2 text-neutral-900 focus:border-neutral-400 focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-line bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60 focus:border-tomato focus:ring-2 focus:ring-tomato/25 focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="ingredients" className="mb-1 block text-sm text-neutral-700">Ingredients:</label>
+          <label htmlFor="ingredients" className="mb-1 block text-sm text-ink">Ingredients:</label>
           <textarea
             id="ingredients"
             name="ingredients"
@@ -160,12 +160,12 @@ export default function AddRecipe() {
             placeholder={"One ingredient per line"}
             required
             rows={5}
-            className="w-full rounded-sm border border-transparent bg-neutral-200 px-3 py-2 text-neutral-900 focus:border-neutral-400 focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-line bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60 focus:border-tomato focus:ring-2 focus:ring-tomato/25 focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="steps" className="mb-1 block text-sm text-neutral-700">Directions:</label>
+          <label htmlFor="steps" className="mb-1 block text-sm text-ink">Directions:</label>
           <textarea
             id="steps"
             name="steps"
@@ -174,7 +174,7 @@ export default function AddRecipe() {
             placeholder={"One step per line"}
             required
             rows={6}
-            className="w-full rounded-sm border border-transparent bg-neutral-200 px-3 py-2 text-neutral-900 focus:border-neutral-400 focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-line bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60 focus:border-tomato focus:ring-2 focus:ring-tomato/25 focus:outline-none"
           />
         </div>
 

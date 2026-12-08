@@ -25,19 +25,19 @@ export default function AppLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       {/* Header bar */}
-      <header className="bg-neutral-200">
+      <header className="border-b-4 border-calamansi bg-tomato text-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-          <Link to="/" className="text-2xl font-bold text-neutral-800">
+          <Link to="/" className="font-display text-3xl font-bold tracking-tight text-white">
             {appName}
           </Link>
           <div className="flex items-center gap-4 text-sm">
-            <span className="text-neutral-600">@{user?.username}</span>
+            <span className="text-white/85">@{user?.username}</span>
             <button
               type="button"
               onClick={handleLogout}
-              className="rounded bg-white px-3 py-1.5 font-medium text-neutral-700 hover:bg-neutral-100"
+              className="rounded-full bg-white px-4 py-1.5 font-semibold text-tomato-deep transition hover:bg-calamansi hover:text-ink"
             >
               Log Out
             </button>
@@ -46,7 +46,7 @@ export default function AppLayout() {
       </header>
 
       {/* Tab row */}
-      <nav className="mx-auto grid max-w-5xl grid-cols-2 gap-3 px-6 pt-4 sm:grid-cols-5" aria-label="Main">
+      <nav className="mx-auto grid max-w-5xl grid-cols-2 gap-3 px-6 pt-6 sm:grid-cols-5" aria-label="Main">
         {tabs.map((tab) => {
           const active = tab.match(pathname);
           return (
@@ -55,10 +55,10 @@ export default function AppLayout() {
               to={tab.to}
               aria-current={active ? "page" : undefined}
               className={
-                "rounded py-2 text-center text-sm font-medium " +
+                "rounded-full py-2 text-center text-sm font-semibold transition " +
                 (active
-                  ? "bg-neutral-100 text-neutral-900 ring-1 ring-neutral-300"
-                  : "bg-neutral-200 text-neutral-700 hover:bg-neutral-300")
+                  ? "bg-leaf text-white shadow-sm"
+                  : "border border-line bg-white text-ink hover:border-leaf hover:text-leaf-deep")
               }
             >
               {tab.label}

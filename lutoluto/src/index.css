@@ -1,1 +1,52 @@
 @import "tailwindcss";
+
+/* Design tokens: warm recipe-site palette (tomato red, leaf green, calamansi yellow, cream) */
+@theme {
+  --color-cream: #fff8ef;
+  --color-sand: #f6eadb;
+  --color-line: #ead9c4;
+  --color-ink: #2b1b14;
+  --color-ink-soft: #6e5648;
+  --color-tomato: #c73e1d;
+  --color-tomato-deep: #a5300f;
+  --color-tomato-tint: #fde8df;
+  --color-leaf: #2e7d4f;
+  --color-leaf-deep: #1f5e3a;
+  --color-leaf-tint: #e3f1e7;
+  --color-calamansi: #f2b33d;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background-color: var(--color-calamansi);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-tomato);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}

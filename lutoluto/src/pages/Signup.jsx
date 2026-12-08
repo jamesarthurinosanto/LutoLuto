@@ -68,9 +68,9 @@ export default function Signup() {
         </div>
       </form>
 
-      <p className="mt-6 text-center text-xs text-neutral-500">
+      <p className="mt-6 text-center text-xs text-ink-soft">
         Have an account?{" "}
-        <Link to="/login" className="font-medium text-neutral-800 underline">
+        <Link to="/login" className="font-medium text-ink underline">
           Log In
         </Link>
       </p>

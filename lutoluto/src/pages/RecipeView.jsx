@@ -26,37 +26,37 @@ export default function RecipeView() {
       <BackButton to={recipe.isUserCreated ? "/my-recipes" : category ? `/categories/${category.id}` : "/"} />
       <article className="mx-auto max-w-2xl">
         <div
-          className="flex aspect-video items-center justify-center bg-neutral-100 text-8xl"
+          className="flex aspect-video items-center justify-center rounded-2xl bg-gradient-to-br from-tomato-tint to-sand text-8xl"
           role="img"
           aria-label={recipe.title}
         >
           {recipe.emoji}
         </div>
-        <h1 className="mt-6 text-3xl font-bold text-neutral-900">{recipe.title}</h1>
+        <h1 className="mt-6 text-4xl font-semibold text-ink">{recipe.title}</h1>
         {category && (
-          <p className="mt-2 text-sm uppercase tracking-wide text-neutral-500">{category.name}</p>
+          <p className="mt-3 inline-block rounded-full bg-leaf-tint px-3 py-0.5 text-sm font-semibold text-leaf-deep">{category.name}</p>
         )}
-        <p className="mt-4 text-neutral-700">{recipe.description}</p>
+        <p className="mt-4 text-lg leading-relaxed text-ink-soft">{recipe.description}</p>
         {recipe.ingredients?.length > 0 && (
-          <section className="mt-8">
-            <h2 className="text-xl font-semibold text-neutral-900">Ingredients</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-6 text-neutral-700">
+          <section className="mt-8 rounded-2xl border border-line bg-white p-6 shadow-sm">
+            <h2 className="text-2xl font-semibold text-ink">Ingredients</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-6 text-ink marker:text-tomato">
               {recipe.ingredients.map((ingredient, index) => (
                 <li key={`${id}-ingredient-${index}`}>{ingredient}</li>
               ))}
             </ul>
           </section>
         )}
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold text-neutral-900">Directions</h2>
+        <section className="mt-8 rounded-2xl border border-line bg-white p-6 shadow-sm">
+          <h2 className="text-2xl font-semibold text-ink">Directions</h2>
           {steps.length > 0 ? (
-            <ol className="mt-3 list-decimal space-y-2 pl-6 text-neutral-700">
+            <ol className="mt-3 list-decimal space-y-3 pl-6 leading-relaxed text-ink marker:font-bold marker:text-tomato">
               {steps.map((step, index) => (
                 <li key={`${id}-step-${index}`}>{step}</li>
               ))}
             </ol>
           ) : (
-            <p className="mt-3 text-neutral-600">Cooking directions haven’t been added yet.</p>
+            <p className="mt-3 text-ink-soft">Cooking directions haven’t been added yet.</p>
           )}
         </section>
       </article>

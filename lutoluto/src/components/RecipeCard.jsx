@@ -5,19 +5,25 @@ export default function RecipeCard({ recipe, categoryName }) {
     <Link
       to={`/recipes/${recipe.id}`}
       aria-label={`View recipe: ${recipe.title}`}
-      className="block h-full rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-500"
+      className="group block h-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-tomato"
     >
-      <article className="h-full border border-neutral-200 bg-white p-4 transition hover:border-neutral-400">
+      <article className="h-full overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-tomato/50 hover:shadow-md hover:shadow-tomato/10">
         <div
-          className="flex aspect-square items-center justify-center bg-neutral-100 text-6xl"
+          className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-tomato-tint to-sand text-6xl"
           role="img"
           aria-label={recipe.title}
         >
           {recipe.emoji}
         </div>
-        <h3 className="mt-3 font-semibold text-neutral-900">{recipe.title}</h3>
-        {categoryName && <p className="text-xs uppercase tracking-wide text-neutral-500">{categoryName}</p>}
-        <p className="mt-1 text-sm text-neutral-600">{recipe.description}</p>
+        <div className="p-4">
+          {categoryName && (
+            <p className="mb-2 inline-block rounded-full bg-leaf-tint px-2.5 py-0.5 text-xs font-semibold text-leaf-deep">
+              {categoryName}
+            </p>
+          )}
+          <h3 className="font-display text-lg font-semibold leading-snug text-ink group-hover:text-tomato">{recipe.title}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{recipe.description}</p>
+        </div>
       </article>
     </Link>
   );

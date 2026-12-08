@@ -21,7 +21,7 @@ export default function CategoryList() {
         <li key={c.id}>
           <Link
             to={`/categories/${c.id}`}
-            className="block rounded-sm bg-neutral-200 px-3 py-3 text-center text-sm font-semibold uppercase tracking-wide text-neutral-800 transition hover:bg-neutral-300"
+            className="block rounded-2xl border border-line bg-white px-4 py-6 text-center font-display text-lg font-semibold text-ink shadow-sm transition hover:-translate-y-0.5 hover:border-leaf hover:bg-leaf-tint hover:text-leaf-deep hover:shadow-md"
           >
             {c.name}
           </Link>

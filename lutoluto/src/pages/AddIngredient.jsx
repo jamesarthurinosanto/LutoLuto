@@ -25,7 +25,7 @@ export default function AddIngredient() {
       <BackButton to="/ingredients" />
 
       <form onSubmit={handleSubmit} className="mx-auto max-w-md py-6">
-        <label htmlFor="name" className="mb-1 block text-sm text-neutral-700">
+        <label htmlFor="name" className="mb-1 block text-sm text-ink">
           Ingredient Name:
         </label>
         <input
@@ -35,7 +35,7 @@ export default function AddIngredient() {
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. Malunggay"
           required
-          className="mb-4 w-full rounded-sm border border-transparent bg-neutral-200 px-3 py-3 text-neutral-900 focus:border-neutral-400 focus:bg-white focus:outline-none"
+          className="mb-4 w-full rounded-lg border border-line bg-white px-3 py-3 text-ink placeholder:text-ink-soft/60 focus:border-tomato focus:ring-2 focus:ring-tomato/25 focus:outline-none"
         />
 
         <Alert>{error}</Alert>

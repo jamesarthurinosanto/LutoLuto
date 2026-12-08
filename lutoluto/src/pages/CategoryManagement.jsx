@@ -56,7 +56,7 @@ export default function CategoryManagement() {
       <Alert>{error}</Alert>
       <ul className="space-y-3">
         {categories.map((c) => (
-          <li key={c.id} className="flex items-center gap-3">
+          <li key={c.id} className="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-sm">
             {editingId === c.id ? (
               <form onSubmit={saveEdit} className="flex flex-1 items-center gap-2">
                 <input
@@ -64,7 +64,7 @@ export default function CategoryManagement() {
                   onChange={(e) => setDraft(e.target.value)}
                   aria-label={`New name for ${c.name}`}
                   autoFocus
-                  className="flex-1 rounded-sm border border-neutral-400 bg-white px-2 py-1 text-sm focus:outline-none"
+                  className="flex-1 rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink focus:border-tomato focus:ring-2 focus:ring-tomato/25 focus:outline-none"
                 />
                 <Button type="submit">Save</Button>
                 <Button onClick={cancelEdit}>Cancel</Button>
@@ -73,7 +73,7 @@ export default function CategoryManagement() {
               <>
                 <Link
                   to={`/categories/${c.id}`}
-                  className="flex-1 text-sm font-semibold uppercase tracking-wide text-neutral-800 hover:underline"
+                  className="flex-1 font-display text-base font-semibold text-ink hover:text-tomato hover:underline"
                 >
                   {c.name}
                 </Link>

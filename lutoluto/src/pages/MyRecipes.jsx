@@ -23,8 +23,8 @@ export default function MyRecipes() {
     <>
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-neutral-900">My Recipes</h1>
-          <p className="text-neutral-600">Recipes added: {recipes.length}</p>
+          <h1 className="text-3xl font-semibold text-ink">My Recipes</h1>
+          <p className="text-ink-soft">Recipes added: {recipes.length}</p>
         </div>
         <ButtonLink to="/recipes/new">Add Recipe</ButtonLink>
       </div>

@@ -1,0 +1,104 @@
+LutoLuto - design changes (styling only)
+=========================================
+No functions, hooks, props, routes, contexts, data, or text copy were changed.
+Only Tailwind class names, theme tokens, and font links were edited.
+Code was not optimized or refactored.
+
+Palette (inspired by popular recipe sites such as Allrecipes, Cookpad and
+Panlasang Pinoy: warm tomato red, fresh green, citrus yellow, cream)
+  Tomato   #C73E1D   primary buttons, header, hover accents, list markers
+  Tomato deep #A5300F  button hover, error text
+  Tomato tint #FDE8DF  card image backgrounds, error background, hover fills
+  Leaf     #2E7D4F   active navigation tab, success states, category chips
+  Leaf deep #1F5E3A  chip text, success text
+  Leaf tint #E3F1E7  category chips, ingredient chips, success background
+  Calamansi #F2B33D  header underline, text selection highlight
+  Cream    #FFF8EF   page background
+  Sand     #F6EADB   card image gradient end, hover fills
+  Line     #EAD9C4   borders and dividers
+  Ink      #2B1B14   main text
+  Ink soft #6E5648   secondary text
+
+Typography
+  Headings: Fraunces (serif), applied to all h1/h2/h3 globally
+  Body/UI:  Figtree (sans-serif)
+  Fonts load from Google Fonts (see index.html).
+
+Files changed
+-------------
+index.html
+  - Added Google Fonts links for Fraunces and Figtree.
+
+src/index.css
+  - Added @theme color and font tokens (palette above).
+  - Base styles: cream page background, ink text color, Figtree body font,
+    Fraunces headings, calamansi text selection, tomato keyboard focus ring,
+    reduced-motion support.
+
+src/components/AppLayoutNew.jsx (active layout) and AppLayout.jsx (older layout)
+  - Header: grey bar -> solid tomato bar with a calamansi underline.
+  - App name: larger Fraunces wordmark in white.
+  - Username text: soft white. Log Out button: white pill, turns yellow on hover.
+  - Nav tabs: grey rectangles -> rounded pills. Active tab is leaf green;
+    inactive tabs are white with a warm border and green hover.
+  - Page background: white -> cream. More space above the nav.
+
+src/components/ui.jsx
+  - Buttons: grey rectangles -> rounded pills. Primary is tomato with white
+    text. Danger is white with a tomato border and red text.
+  - Button focus ring now tomato with an offset.
+  - Back button: white pill with a warm border.
+  - Alert: tomato tinted. Notice: leaf tinted. Both with rounded corners.
+  - Empty state: dashed warm border, rounded, Fraunces title, tomato links.
+
+src/components/RecipeCard.jsx
+  - Cards: flat bordered boxes -> rounded cards with soft shadow, lift on
+    hover and tomato border highlight.
+  - Image area: grey -> tomato-to-sand gradient, 4:3 ratio.
+  - Category: uppercase grey text -> green pill chip.
+  - Title: Fraunces, turns tomato on hover. Description: soft ink, relaxed
+    line height.
+
+src/components/AuthLayout.jsx
+  - Login/Sign Up: grey backdrop -> cream. Card is rounded with a tomato top
+    stripe and a soft tomato-tinted shadow. Larger Fraunces title.
+
+src/components/FormField.jsx
+  - Inputs: grey fill -> white with warm border, rounded corners, tomato
+    focus border and glow. Labels slightly bolder.
+
+src/pages/Home.jsx, MyRecipes.jsx, CategoryView.jsx, IngredientRecipeView.jsx
+  - Page titles: larger Fraunces semibold. Text colors moved to ink/ink soft.
+  - CategoryView: category name no longer forced uppercase.
+  - IngredientRecipeView: selected ingredient tags -> green pills, no uppercase.
+
+src/pages/RecipeView.jsx
+  - Hero image: rounded, tomato-to-sand gradient.
+  - Category: green pill chip instead of uppercase grey text.
+  - Description: larger, relaxed line height, soft ink.
+  - Ingredients and Directions: each in a white rounded card with border and
+    soft shadow. Larger Fraunces section headings.
+  - Bullets and step numbers are tomato. Steps have more spacing.
+
+src/pages/CategoryList.jsx
+  - Category tiles: grey boxes with uppercase text -> white rounded cards with
+    Fraunces names. Hover lifts and turns green.
+
+src/pages/CategoryManagement.jsx
+  - Each category row sits in a white rounded card. Names use Fraunces without
+    uppercase and turn tomato on hover. Rename input restyled to match forms.
+
+src/pages/IngredientIndex.jsx
+  - Selection form sits in a white rounded card.
+  - Ingredient labels: uppercase -> normal case, medium weight, sand hover.
+  - Checkboxes use the leaf green accent.
+
+src/pages/AddCategory.jsx, AddIngredient.jsx, AddRecipe.jsx, Login.jsx, Signup.jsx
+  - Inputs, selects and textareas restyled like FormField (white, warm
+    border, tomato focus). Labels and headings use ink colors. Links on the
+    auth pages use ink text.
+
+Not changed
+-----------
+src/context/*, src/lib/*, src/data/*, src/App.jsx, src/AppNew.jsx,
+src/main.jsx, src/mainNew.jsx, RequireAuth.jsx, package.json, vite config.

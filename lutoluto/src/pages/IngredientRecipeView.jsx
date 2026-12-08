@@ -33,18 +33,18 @@ export default function IngredientRecipeView() {
     <>
       <div className="flex items-baseline gap-6">
         <BackButton to="/ingredients" />
-        <div className="flex flex-wrap items-center gap-2 text-sm text-neutral-700">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-ink">
           Ingredients:
           {selected.map((i) => (
-            <span key={i.id} className="bg-neutral-200 px-2 py-0.5 uppercase text-neutral-900">
+            <span key={i.id} className="rounded-full bg-leaf-tint px-3 py-0.5 text-sm font-semibold text-leaf-deep">
               {i.name}
             </span>
           ))}
         </div>
       </div>
 
-      <h1 className="text-2xl font-bold text-neutral-900">Recipes</h1>
-      <p className="mb-6 text-neutral-600">
+      <h1 className="text-3xl font-semibold text-ink">Recipes</h1>
+      <p className="mb-6 text-ink-soft">
         {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"} with the selected ingredients
       </p>
 

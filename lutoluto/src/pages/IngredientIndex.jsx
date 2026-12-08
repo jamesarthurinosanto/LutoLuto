@@ -24,18 +24,18 @@ export default function IngredientIndex() {
         <ButtonLink to="/ingredients/new">Add Ingredient</ButtonLink>
       </div>
 
-      <form onSubmit={handleSubmit} className="mx-auto max-w-2xl py-6">
-        <p className="mb-6 text-center text-neutral-900">Select one or more ingredient:</p>
+      <form onSubmit={handleSubmit} className="mx-auto mt-2 max-w-2xl rounded-2xl border border-line bg-white p-8 shadow-sm">
+        <p className="mb-6 text-center text-ink">Select one or more ingredient:</p>
 
         <ul className="mx-auto max-w-md columns-2 gap-10">
           {ingredients.map((i) => (
             <li key={i.id} className="break-inside-avoid pb-3">
-              <label className="flex cursor-pointer items-center gap-2 text-sm uppercase text-neutral-900">
+              <label className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm font-medium text-ink hover:bg-sand">
                 <input
                   type="checkbox"
                   checked={selected.includes(i.id)}
                   onChange={() => toggle(i.id)}
-                  className="h-4 w-4 shrink-0 accent-neutral-700"
+                  className="h-4 w-4 shrink-0 accent-leaf"
                 />
                 {i.name}
               </label>
