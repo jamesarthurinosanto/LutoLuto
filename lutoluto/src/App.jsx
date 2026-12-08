@@ -9,6 +9,7 @@ import CategoryView from "./pages/CategoryView";
 import AddCategory from "./pages/AddCategory";
 import CategoryManagement from "./pages/CategoryManagement";
 import RecipeView from "./pages/RecipeView";
+import MyRecipes from "./pages/MyRecipes";
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/categories/manage" element={<CategoryManagement />} />
           <Route path="/categories/:id" element={<CategoryView />} />
           <Route path="/recipes/:id" element={<RecipeView />} />
+          <Route path="/my-recipes" element={<MyRecipes />} />
         </Route>
       </Route>
 

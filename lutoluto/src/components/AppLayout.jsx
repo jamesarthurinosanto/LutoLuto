@@ -10,6 +10,7 @@ const tabs = [
   },
   { to: "/categories/new", label: "Add Category", match: (p) => p === "/categories/new" },
   { to: "/categories/manage", label: "Manage Categories", match: (p) => p === "/categories/manage" },
+  { to: "/my-recipes", label: "My Recipes", match: (p) => p === "/my-recipes" }
 ];
 
 export default function AppLayout() {
