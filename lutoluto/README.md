@@ -10,6 +10,7 @@ Routes:
 
 - `/login`, `/signup`
 - `/` (home: recipe list, requires login)
+- `/recipes/:id` (recipe details)
 - `/categories` (list), `/categories/:id` (view), `/categories/new` (add), `/categories/manage` (management)
 
 There is no backend yet: accounts and categories are stored in the browser's localStorage
