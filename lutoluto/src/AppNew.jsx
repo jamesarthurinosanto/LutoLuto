@@ -14,6 +14,7 @@ import AddRecipe from "./pages/AddRecipe";
 import IngredientIndex from "./pages/IngredientIndex";
 import IngredientRecipeView from "./pages/IngredientRecipeView";
 import AddIngredient from "./pages/AddIngredient";
+import IngredientManagement from "./pages/IngredientManagement";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/categories/:id" element={<CategoryView />} />
           <Route path="/ingredients" element={<IngredientIndex />} />
           <Route path="/ingredients/new" element={<AddIngredient />} />
+          <Route path="/ingredients/manage" element={<IngredientManagement />} />
           <Route path="/ingredients/recipes" element={<IngredientRecipeView />} />
           <Route path="/recipes/:id/edit" element={<AddRecipe />} />
           <Route path="/recipes/:id" element={<RecipeView />} />

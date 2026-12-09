@@ -102,3 +102,28 @@ Not changed
 -----------
 src/context/*, src/lib/*, src/data/*, src/App.jsx, src/AppNew.jsx,
 src/main.jsx, src/mainNew.jsx, RequireAuth.jsx, package.json, vite config.
+
+Ingredient Mgmt tab (new feature)
+---------------------------------
+Added a separate "Ingredient Mgmt" tab, modeled on Manage Categories.
+You can rename (Edit) or Delete any ingredient, including the built-in ones.
+Existing functions were not modified; new ones were added.
+
+src/pages/IngredientManagement.jsx (new)
+  - Same layout and behavior as CategoryManagement: list of ingredient rows,
+    inline rename with Save/Cancel, Delete with a confirm prompt, error alert,
+    empty state. Each name links to the recipes that use that ingredient.
+
+src/context/IngredientContext.jsx
+  - Added renameIngredient(id, name) and deleteIngredient(id).
+  - Edits are saved in localStorage ("lutoluto.v2.ingredientEdits") so
+    built-in ingredients can be renamed or deleted too.
+  - The ingredients list now applies those edits. addIngredient is unchanged.
+  - Renaming rejects empty and duplicate names, like categories do.
+
+src/AppNew.jsx
+  - Added route /ingredients/manage.
+
+src/components/AppLayoutNew.jsx
+  - Added the "Ingredient Mgmt" tab (6 tabs now: 3 columns on small screens,
+    6 on large). "Ingredient Index" tab no longer highlights on the new page.

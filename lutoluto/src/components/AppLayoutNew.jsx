@@ -9,8 +9,13 @@ const tabs = [
     label: "Categories",
     match: (p) => p.startsWith("/categories") && p !== "/categories/manage",
   },
-  { to: "/ingredients", label: "Ingredient Index", match: (p) => p.startsWith("/ingredients") },
+  {
+    to: "/ingredients",
+    label: "Ingredient Index",
+    match: (p) => p.startsWith("/ingredients") && p !== "/ingredients/manage",
+  },
   { to: "/categories/manage", label: "Manage Categories", match: (p) => p === "/categories/manage" },
+  { to: "/ingredients/manage", label: "Ingredient Mgmt", match: (p) => p === "/ingredients/manage" },
 ];
 
 export default function AppLayout() {
@@ -46,7 +51,7 @@ export default function AppLayout() {
       </header>
 
       {/* Tab row */}
-      <nav className="mx-auto grid max-w-5xl grid-cols-2 gap-3 px-6 pt-6 sm:grid-cols-5" aria-label="Main">
+      <nav className="mx-auto grid max-w-5xl grid-cols-2 gap-3 px-6 pt-6 sm:grid-cols-3 lg:grid-cols-6" aria-label="Main">
         {tabs.map((tab) => {
           const active = tab.match(pathname);
           return (
